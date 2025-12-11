@@ -38,11 +38,8 @@ screenshots/xss_search_url.png
 The application directly embeds user-controlled input inside AngularJS templates without:
 
 Output encoding
-
 Input sanitization
-
 Sanitization bypass protection
-
 This makes the client-side rendering layer vulnerable to script injection.
 
 ⚠ Impact
@@ -50,44 +47,32 @@ This makes the client-side rendering layer vulnerable to script injection.
 A successful XSS attack could allow an attacker to:
 
 Steal session tokens
-
 Impersonate users
-
 Execute unauthorized actions
-
 Inject phishing content
-
 Modify UI elements
-
 Pivot to more severe attacks (e.g., account takeover)
-
 This increases risk especially on publicly facing applications.
 
 🛡 Recommended Mitigations
 ✔ Output Encoding
-
 Encode untrusted output before rendering it in the DOM.
+
 Use trusted encoding libraries such as:
-
 OWASP Java Encoder
-
 DOMPurify (client-side)
 
 ✔ Input Validation
-
 Reject suspicious input patterns known to cause injection.
 
 ✔ Enforce Content Security Policy (CSP)
-
 A strong CSP can block inline script execution:
 Content-Security-Policy: script-src 'self';
 
 ✔ Avoid Direct DOM Injection
-
 Never insert user input into templates without sanitization or encoding.
 
 📘 Conclusion
-
 The application is vulnerable to reflected XSS due to improper handling of user-supplied data in the search parameter.
 Proper encoding, sanitization, and browser-level restrictions (CSP) can effectively mitigate this issue.
 
@@ -119,18 +104,13 @@ Password field contained an arbitrary value (not validated in this exploit).
 ✔ Steps Performed
 
 Navigated to the /login page
-
 Submitted the SQLi payload in the email field
-
 Provided any value in the password field
-
 The application validated the injected condition (1=1 → always true)
-
 Login succeeded without any legitimate credentials
 
 📸 Screenshots
 sqli_login_success.png — Successful login without valid credentials
-
 sqli_burp_request.png — Captured POST request showing payload injection
 
 🔍 Root Cause
@@ -138,11 +118,8 @@ sqli_burp_request.png — Captured POST request showing payload injection
 The backend SQL query directly concatenates user input into a database query without:
 
 Parameterized queries
-
 Prepared statements
-
 Server-side validation
-
 This allows attackers to manipulate the SQL logic executed by the server.
 
 ⚠ Impact
@@ -150,36 +127,26 @@ This allows attackers to manipulate the SQL logic executed by the server.
 A successful SQL Injection attack may lead to:
 
 Complete authentication bypass
-
 Unauthorized access to sensitive accounts
-
 Ability to impersonate admin or other users
-
 Exposure or modification of backend data
-
 Potential full database compromise depending on query context
-
 This is considered a high-risk vulnerability.
 
 🛡 Recommended Mitigations
 ✔ Use Parameterized Queries / Prepared Statements
-
 Prevents input from being interpreted as SQL logic.
 
 ✔ Apply Strict Server-Side Validation
-
 Reject suspicious input patterns and enforce safe character sets.
 
 ✔ Implement Multi-Factor Authentication (MFA)
-
 Reduces risk even if login is bypassed at the SQL layer.
 
 ✔ Use ORM Frameworks
-
 ORMs like Sequelize, Hibernate, Django ORM help avoid unsafe raw queries.
 
 📘 Conclusion
-
 The login functionality contains a critical SQL Injection flaw that enables attackers to gain unauthorized access without credentials. Immediate remediation through prepared statements and proper input handling is essential to prevent account compromise and potential data breaches.
 
 # Broken Access Control – Unauthorized Access to User Information

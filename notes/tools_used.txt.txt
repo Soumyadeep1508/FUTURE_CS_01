@@ -1,0 +1,27 @@
+Tools & Technologies Used – FUTURE_CS_01
+
+1. Operating System
+   - Kali Linux (Rolling Release)
+
+2. Web Application Platform
+   - OWASP Juice Shop (Docker image: bkimminich/juice-shop:latest)
+   - Podman (Docker-compatible container engine)
+
+3. Proxy & Interception Tools
+   - Burp Suite Community Edition
+     Version: 2025.x (Community)
+
+4. Browser
+   - Chromium (with proxy settings configured for Burp)
+
+5. Command-Line Utilities
+   - Podman CLI
+   
+
+6. Supporting Tools
+   - Linux terminal utilities (grep, cat, echo)
+   - Screenshot capture tool (Kali default screenshot tool)
+
+7. Environment
+   - Localhost deployment via container
+   - All testing performed on http://127.0.0.1:3000

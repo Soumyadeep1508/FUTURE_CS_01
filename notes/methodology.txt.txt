@@ -1,0 +1,87 @@
+# Methodology · Web Application Security Testing
+This document outlines the structured approach used during the security testing of OWASP Juice Shop for Task 1 of the Cyber Security Internship.
+
+---
+
+## 🧭 1. Environment Setup
+- Deployed OWASP Juice Shop locally using Podman.
+- Verified application accessibility on `http://127.0.0.1:3000`.
+- Configured Burp Suite as an intercepting proxy.
+- Updated browser proxy settings to route traffic through Burp.
+
+---
+
+## 🔍 2. Reconnaissance & Application Mapping
+- Navigated through the application's UI to understand available features.
+- Identified dynamic components such as:
+  - Login form
+  - Search functionality
+  - Feedback/Contact forms
+  - API endpoints accessible via browser devtools
+
+- Observed request patterns and backend API structure (`/rest/*` endpoints).
+
+---
+
+## 🪝 3. Interception & Traffic Analysis
+- Enabled Burp Proxy Intercept mode to inspect HTTP requests.
+- Captured key requests including:
+  - Login POST requests
+  - Search parameter requests
+  - User information API calls
+
+- Documented endpoints and identified potentially vulnerable parameters.
+
+---
+
+## 💉 4. Manual Input Testing
+Performed input-based testing using crafted payloads:
+
+### XSS Testing
+- Injected HTML/JS payloads into search and URL parameters.
+- Verified client-side code execution (alert popup).
+
+### SQL Injection Testing
+- Supplied classic SQLi payloads to login fields.
+- Validated authentication bypass using `' OR 1=1--`.
+
+### Access Control Testing
+- Targeted direct API access such as:
+  - `/rest/user/whoami`
+- Tested authenticated and unauthenticated access behavior.
+
+---
+
+## 🧪 5. Tool-Assisted Validation
+- Used Burp Suite to analyze responses and manipulated HTTP requests.
+- Observed server behavior when presented with malicious inputs.
+- Identified patterns in successful injections and bypasses.
+
+---
+
+## 📸 6. Evidence Collection
+For each vulnerability:
+- Captured screenshots of:
+  - Payload insertion
+  - Successful exploitation
+  - Raw intercepted requests (optional)
+- Collected data for reproducible reporting.
+
+---
+
+## 📝 7. Documentation & Reporting
+Each vulnerability was documented with:
+- Title & classification
+- Endpoint location
+- Payload used
+- Impact analysis
+- Screenshots
+- Mitigation recommendations
+- OWASP category mapping
+
+This methodology ensures clarity, reproducibility, and professionalism aligned with real-world penetration testing workflows.
+
+---
+
+## ✅ Status
+Methodology completed and aligned with best practices for beginner-to-intermediate web application penetration testing.
